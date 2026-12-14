@@ -6,14 +6,14 @@ exercises: 2
 
 :::::::::::::::::::::::::::::::::::::: questions 
 
-- How do you write a lesson using R Markdown and `{sandpaper}`?
+- What are some common pitfalls in working with chatbots?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain how to use markdown with the new lesson template
-- Demonstrate how to include pieces of code, figures, and nested challenge blocks
+- Explain some issues that are inherent in working with prediction machines
+- Demonstrate how to generate realistic exampledata for providing context for the chatbot
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -40,37 +40,36 @@ then suggested as the correct way of handling missing values for functions that 
 This is a general rule. Of course it is safe and unproblematic to upload data to the chatbot in certain cases. But if there are any trace of
 clinical data, personally identifiable data, or proprietary, commercially valuable, information in your dataset, do not upload it to the chatbot.
 
+It is however tempting to give the chatbot some data. If we want to have it suggest ways of analysing data, it is useful to be able to provide
+example data, with the correct types of data in the columns, and values that are representative for our actual data.
+
 ### How to get around that
 
-Et trick er at generere fake data. Og den lette måde er `FakeDataR`
+One trick is to generate fake data - based on your real data. Fake data with the same structure and similar values, but anonymized.
 
-generate_fake_data tager en eksisterende dataframe, og returnerer en ny, med samme struktur, og data der følger (ca) samme fordeling som de oprindelige data.
+An easy way to do that is to use the package `FakeDataR`. Other packages exist, but this one is nice.
 
-The function attempts to identify personal identifiable data.
+The function `generate_fake_data` take an existing dataframe, and return a new dataframe, with similar structure and data that follow approximately
+the same distribution as the original data.
 
-Pas på kategoriske variable der er kodet som tal. De bliver behandlet som tal...
+This new fake dataframe can then safely be uploaded to the chatbot, and act as a basis for further analysis.
 
-Øh? der er noget galt med forks? ugeb=-
+Make sure that categorical variables are actually stored in the original dataframe as categorical variables.
+
+Note that it is recommended to provide the fake data to the chatbot as an `rds` file, which preserves datatypes. Otherwise categorical data might be misintepreted as numeric data. It is easy to save the data as such, using the `saveRDS` function:
+
+
 ```{r}
 library(FakeDataR)
 generate_fake_data(mtcars) |> saveRDS(file = "/episodes/data/test.rds")
-
-
-FakeDataR::generate_llm_prompt("test.rds", write_file = FALSE) 
-
 ```
 
-generate_llm_prompt giver metadata på data, og en umiddelbar prompt at kaste efter 
-
+`FakeDataR` provides other functions that can be useful. One is `generatge_llm_prompt` which provide an intial prompt describing the data to the chatbot:
 ```{r}
-library(tidyverse)
-mtcars |>  mutate(cyl = as.factor(cyl)) |> 
-generate_fake_data()  
+generate_llm_prompt("test.rds", write_file = FALSE) 
+
 ```
 
-```{r}
-summary(mtcars)
-```
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 

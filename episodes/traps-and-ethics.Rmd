@@ -71,6 +71,45 @@ generate_llm_prompt("test.rds", write_file = FALSE)
 ```
 
 
+## Hvad må man dele med en chatbot?
+
+Never share personally identifiable data with the chatbot. You can of course tell it as much about yourself as you wish,
+but the moment you share information about other people, you are breaking the rules.
+
+This include clinical data, and be careful: Even with anonymized data, it is surprisingly easy to extract information that 
+can be used to identify individuals.
+
+
+:::: callout
+In october 2006 Netflix launched the "Netflix Prize" where they offerede 1 million USD in a contest to improve its 
+recommendation algorithm. They released a public datasat containing 100 million movie ratings from a little under 500.000
+subscribers. Subscriber names were replaced with random custoomer IDs and rating dates were pertubed.
+
+By matching ratings in the Netflix dataset with ratings on IMDB, researchers from University of Texas were able to 
+identify two specific persons from a sample of 50 users, and make implications about their political stances.
+
+:::: 
+
+Also note that it is not, as a general rule, legal to share copyrighted material, like journal papers, with a chatbot.
+
+If you are working with commercially sensitive data, you should also be careful. There have been reports, where 
+information shared with a chatbot by one user, appears to have shown up for unrelated users.
+
+## Hvad er forskellen på at få en chatbot til at give en resultatet frem for at give koden så man selv kører det?
+
+Consider two situations. In one, you provide data to a chatbot and ask about the correlation between two variables.
+
+The chatbot replies with the exact correlation. 
+
+In the other situation the chatbot replies with code that take your data as input, and returns the correlation.
+
+In the first example, you are not able to verify the result. Depending on the size of your dataset, and the architecture
+of the chatbot, you may also have used up a significant portion of your daily allowance of tokens.
+
+In the second you are able to read the code, convince yourself that it is correct - even though you may not have been able
+to write it yourself, and run it. With a new dataset, or a larger dataset, you are now able to calculate the correlation 
+without using tokens in your chatbot, and you have a verifiable way of doing it.
+
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
 - Avoid uploading your real data to the chat
